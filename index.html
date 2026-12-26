@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#071b22" />
+    <meta
+      name="description"
+      content="Một chuyến đi qua đêm Giáng sinh. Một món quà nhỏ, dành riêng cho người thương."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="http://192.168.1.110:5174/" />
+    <meta property="og:title" content="Một mùa đông có em · A Christmas for you" />
+    <meta
+      property="og:description"
+      content="Quét mã QR trái tim để mở món quà Giáng sinh dành riêng cho em."
+    />
+    <meta property="og:image" content="http://192.168.1.110:5174/qr-heart.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Một mùa đông có em · A Christmas for you" />
+    <meta
+      name="twitter:description"
+      content="Quét mã QR trái tim để mở món quà Giáng sinh dành riêng cho em."
+    />
+    <meta name="twitter:image" content="http://192.168.1.110:5174/qr-heart.png" />
+    <title>Một mùa đông có em · A Christmas for you</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='51' font-size='52'%3E🎄%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="loading" role="status">
+      <div class="loading-star">✧</div>
+      <p>Đang gói ghém một chút kỳ diệu</p>
+      <div class="load-track"><i id="load-bar"></i></div>
+      <span id="load-percent">0%</span>
+    </div>
+    <canvas id="world" aria-label="Chuyến đi Giáng sinh 3D"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Về đầu câu chuyện"
+        ><span>✧</span> THE CHRISTMAS LETTER</a
+      ><span class="edition">MỘT MÙA ĐÔNG CÓ EM</span
+      ><button
+        id="sound"
+        class="icon-button"
+        aria-label="Bật âm thanh"
+        aria-pressed="false"
+      >
+        ♪ <span>Âm thanh</span>
+      </button>
+    </header>
+    <main>
+      <section class="chapter hero" id="sky" data-scene="0">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span></span> MỘT MÓN QUÀ CHỈ DÀNH CHO EM <span></span>
+          </p>
+          <h1>Có một điều kỳ diệu<br />đang <em>tìm đến em.</em></h1>
+          <p class="intro">
+            Đêm nay, hãy để những vì sao dẫn lối.<br />Một câu chuyện nhỏ. Một
+            người thương. Và em.
+          </p>
+          <button id="begin" class="primary">
+            Bắt đầu câu chuyện <span>↗</span>
+          </button>
+          <p class="tiny">
+            CHẠM ĐỂ BẮT ĐẦU · ĐEO TAI NGHE ĐỂ THÊM CHÚT KỲ DIỆU
+          </p>
+        </div>
+        <div class="hero-footer">
+          <span>GỬI EM, BẰNG TẤT CẢ DỊU DÀNG</span
+          ><a href="#village" class="scroll-hint"
+            >Cuộn để khám phá <span>↓</span></a
+          ><span>24.12 · MỘT ĐÊM ĐẶC BIỆT</span>
+        </div>
+      </section>
+      <section class="chapter" id="village" data-scene="1">
+        <div class="story-copy left">
+          <p class="eyebrow">01 / CHUYẾN GHÉ THĂM BÍ MẬT</p>
+          <h2>Ở một ngôi làng<br /><em>đang ngủ yên…</em></h2>
+          <p>
+            Có ánh đèn vẫn chờ bên ô cửa.<br />Và một vị khách vừa đến từ những
+            vì sao.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="chimney" data-scene="2">
+        <div class="story-copy right">
+          <p class="eyebrow">02 / MỘT CHÚT PHÉP MÀU</p>
+          <h2>Suỵt…<br /><em>đừng đánh thức mùa đông.</em></h2>
+          <p>
+            Qua chiếc ống khói nhỏ,<br />một điều bất ngờ đang khẽ bước vào.
+          </p>
+        </div>
+      </section>
+      <section class="chapter" id="room" data-scene="3">
+        <div class="story-copy left">
+          <p class="eyebrow">03 / NƠI ẤM ÁP NHẤT</p>
+          <h2>Món quà đã đến.<br /><em>Và nó mang tên em.</em></h2>
+          <p>
+            Bên ngọn lửa hồng, dưới tán thông xanh.<br />Có những điều chỉ trái
+            tim mới mở được.
+          </p>
+        </div>
+      </section>
+      <section class="chapter gift-chapter" id="gift" data-scene="4">
+        <div class="gift-copy">
+          <p class="eyebrow">04 / BÍ MẬT CỦA RIÊNG MÌNH</p>
+          <h2>Một món quà.<br /><em>Một người duy nhất.</em></h2>
+          <button id="open-gift" class="primary">Mở quà <span>♡</span></button>
+          <p id="gift-note" class="small">
+            Có một ngày mà anh không bao giờ quên.
+          </p>
+        </div>
+      </section>
+      <div id="unlocked-story" hidden>
+        <section class="chapter memories-chapter" id="memories" data-scene="5">
+          <div class="memory-heading">
+            <p class="eyebrow">05 / NHỮNG NGÀY CÓ NHAU</p>
+            <h2>Đi qua ký ức,<br /><em>lại thấy thương em.</em></h2>
+            <p>Chạm vào một tấm ảnh để ở lại lâu hơn.</p>
+          </div>
+          <div id="memory-grid" class="memory-grid"></div>
+        </section>
+        <section class="chapter finale" id="finale" data-scene="6">
+          <div class="letter-wrap">
+            <p class="eyebrow">06 / ĐIỀU ANH MUỐN NÓI</p>
+            <h2 id="wish"></h2>
+            <article class="letter">
+              <span class="letter-mark">♡</span>
+              <p id="letter-text"></p>
+              <p class="signature" id="signature"></p>
+              <div class="signature-sign">
+                <span class="signature-script" id="signature-script"></span>
+                <span class="signature-fullname" id="signature-fullname"></span>
+              </div>
+            </article>
+            <button id="replay" class="secondary">
+              ↺ &nbsp; Xem lại câu chuyện
+            </button>
+            <p class="small">Được gửi đi bằng tất cả yêu thương.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <nav class="chapter-nav" aria-label="Tiến trình câu chuyện">
+      <span id="scene-count">01</span>
+      <div id="chapter-dots"></div>
+      <span class="nav-total">07</span>
+    </nav>
+    <div id="status" class="toast" role="status"></div>
+    <dialog id="birthday-dialog" aria-labelledby="birthday-title">
+      <button class="dialog-close" data-close aria-label="Đóng">×</button
+      ><span class="dialog-symbol">✧</span>
+      <p class="eyebrow">CHÌA KHÓA LÀ MỘT NGÀY ĐẶC BIỆT</p>
+      <h2 id="birthday-title">Ngày em đến<br /><em>với thế giới này.</em></h2>
+      <p>Cho anh biết ngày kỉ niệm 2 đứa mình nhé.</p>
+      <form id="birthday-form">
+        <div class="date-fields">
+          <label
+            >Ngày<input
+              name="day"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]{1,2}"
+              maxlength="2"
+              placeholder="DD"
+              required
+              autocomplete="off" /></label
+          ><span>/</span
+          ><label
+            >Tháng<input
+              name="month"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]{1,2}"
+              maxlength="2"
+              placeholder="MM"
+              required
+              autocomplete="off"
+          /></label>
+        </div>
+        <p id="birthday-error" class="form-error" aria-live="polite"></p>
+        <button type="submit" class="primary">
+          Mở điều kỳ diệu <span>♡</span>
+        </button>
+      </form>
+      <p class="small">
+        Một ngày bình thường với thế giới.<br />Một ngày thật đặc biệt với anh.
+      </p>
+    </dialog>
+    <dialog id="photo-dialog" aria-labelledby="photo-title">
+      <button class="dialog-close" data-close aria-label="Đóng ảnh">×</button
+      ><img id="photo-large" alt="" />
+      <h2 id="photo-title"></h2>
+      <p id="photo-caption"></p>
+      <span class="small">Đóng ảnh để tiếp tục chuyến đi</span>
+    </dialog>
+    <noscript
+      ><div class="noscript">
+        Hãy bật JavaScript để mở món quà Giáng sinh này.
+      </div></noscript
+    >
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
